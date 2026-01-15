@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Wajd 🌼</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #fdf2ff, #fff5f8);
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    position: relative;
+}
+
+/* floating blobs */
+.blob {
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    background: #ffe6f7;
+    border-radius: 50%;
+    filter: blur(60px);
+    opacity: 0.7;
+    animation: blob 14s ease-in-out infinite;
+    z-index: -1;
+}
+
+.blob.two {
+    background: #ffe9d6;
+    animation-delay: 7s;
+}
+
+@keyframes blob {
+    0%,100% { transform: translate(0,0); }
+    50% { transform: translate(40px, -30px); }
+}
+
+/* card */
+.card {
+    background: #ffffff;
+    width: 92%;
+    max-width: 460px;
+    padding: 32px 26px;
+    border-radius: 36px;
+    box-shadow: 0 30px 70px rgba(255, 182, 209, 0.35);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    animation: fadeIn 1.5s ease;
+    backdrop-filter: blur(10px);
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: scale(0.94); }
+    to { opacity: 1; transform: scale(1); }
+}
+
+h1 {
+    color: #ff6bc7;
+    font-size: 2rem;
+    margin-bottom: 6px;
+    font-weight: bold;
+    text-shadow: 0 0 15px rgba(255, 107, 199, 0.5);
+}
+
+.subtitle {
+    color: #a1a1a1;
+    font-size: 1rem;
+    margin-bottom: 16px;
+}
+
+/* bouquet */
+.bouquet {
+    position: relative;
+    width: 260px;
+    height: 200px;
+    margin: 0 auto 10px;
+    animation: breathe 4s ease-in-out infinite;
+}
+
+@keyframes breathe {
+    0%,100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+/* FLOWERS — more whimsical and sparkly */
+.daisy {
+    position: absolute;
+    width: 80px;
+    height: 80px;
+    animation: sparkle 2s linear infinite;
+}
+
+@keyframes sparkle {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.1); opacity: 0.8; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.petal {
+    position: absolute;
+    width: 18px;
+    height: 36px;
+    background: #fffdf9;
+    border-radius: 50%;
+    top: 0;
+    left: 31px;
+    transform-origin: bottom center;
+    box-shadow: 0 0 0 1px #f1f1f1;
+}
+
+.center {
+    position: absolute;
+    width: 26px;
+    height: 26px;
+    background: radial-gradient(circle, #ffeb8d, #f6c94d);
+    border-radius: 50%;
+    top: 27px;
+    left: 27px;
+    z-index: 2;
+}
+
+/* hug button */
+.hug-btn {
+    margin: 18px auto 10px;
+    background: linear-gradient(90deg, #f7a1d6, #ff6bc7);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 10px 25px rgba(255, 107, 199, 0.35);
+    transition: transform 0.2s, box-shadow 0.3s ease;
+    font-weight: 600;
+}
+
+.hug-btn:hover {
+    box-shadow: 0 12px 40px rgba(255, 107, 199, 0.45);
+}
+
+.hug-btn:active {
+    transform: scale(0.95);
+}
+
+/* message */
+.message {
+    color: #555;
+    font-size: 1rem;
+    line-height: 1.75;
+    margin-top: 12px;
+    font-style: italic;
+}
+
+/* hearts */
+.heart {
+    position: absolute;
+    color: #ff9dbd;
+    font-size: 24px;
+    animation: floatUp 3s ease forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-120px); opacity: 0; }
+}
+
+.love {
+    margin-top: 18px;
+    font-size: 0.9rem;
+    color: #ff6bc7;
+}
+
+/* sparkles for the flowers */
+.sparkle {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    background: radial-gradient(circle, #ff9dbd, transparent);
+    border-radius: 50%;
+    animation: sparkleAnimation 1.5s infinite ease;
+}
+
+@keyframes sparkleAnimation {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(1.2); opacity: 0; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Add the background song, initially paused -->
+<audio id="backgroundSong" loop>
+    <source src="Crying City - The Way You Do (Lyrics) [LhSdlcfbdBI].mp3" type="audio/mp3">
+    Your browser does not support the audio element.
+</audio>
+
+<div class="blob" style="top:10%; left:10%;"></div>
+<div class="blob two" style="bottom:10%; right:10%;"></div>
+
+<div class="card">
+    <h1>For Wajd 🌼</h1>
+    <div class="subtitle">a little hug just for you</div>
+
+    <div class="bouquet" id="bouquet"></div>
+
+    <button class="hug-btn" onclick="sendHug()">Tap for a hug 🤍</button>
+
+    <button class="hug-btn" onclick="playSong()">Play Song 🎶</button>
+
+    <div class="message">
+        Wajd, I know you’re exhausted right now — your body is tired and everything feels heavy.
+        I wish I was right next to you, holding you, warming your hands, and reminding you
+        that you don’t need to be strong today. It’s okay to rest. It’s okay to feel soft.
+        Even like this, you’re still the most beautiful thing in my world.
+    </div>
+
+    <div class="love">
+        Always here for you 🤍🌼
+    </div>
+</div>
+
+<script>
+const bouquet = document.getElementById("bouquet");
+
+// Function to create daisies
+function createDaisy(x, y) {
+    const d = document.createElement("div");
+    d.className = "daisy";
+    d.style.left = x + "px";
+    d.style.top = y + "px";
+
+    for (let i = 0; i < 14; i++) {
+        const p = document.createElement("div");
+        p.className = "petal";
+        p.style.transform = `rotate(${i * (360 / 14)}deg)`;
+        d.appendChild(p);
+    }
+
+    const c = document.createElement("div");
+    c.className = "center";
+    d.appendChild(c);
+
+    bouquet.appendChild(d);
+}
+
+createDaisy(20, 20);
+createDaisy(90, 0);
+createDaisy(150, 20);
+createDaisy(55, 90);
+createDaisy(115, 95);
+
+// Function for the hug interaction
+function sendHug() {
+    for (let i = 0; i < 12; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerHTML = "❤";
+        heart.style.left = (50 + Math.random() * 100 - 50) + "%";
+        heart.style.bottom = "120px";
+        document.body.appendChild(heart);
+
+        setTimeout(() => heart.remove(), 3000);
+    }
+
+    // Add sparkles to the bouquet
+    const sparkle = document.createElement("div");
+    sparkle.className = "sparkle";
+    sparkle.style.left = `${Math.random() * 260 + 50}px`;
+    sparkle.style.top = `${Math.random() * 200 + 50}px`;
+    document.body.appendChild(sparkle);
+
+    setTimeout(() => sparkle.remove(), 1500);
+}
+
+// Function to play the song
+function playSong() {
+    const audio = document.getElementById("backgroundSong");
+    audio.play();
+}
+</script>
+
+</body>
+</html>
